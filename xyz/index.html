@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agriculture Info Hub — Home</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Simple custom styles */
+        .hero {
+            background: linear-gradient(90deg, #e6f7e6 0%, #ffffff 100%);
+            padding: 4rem 0;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .card-img-top {
+            height: 140px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">AgriInfo Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="farming.html">Farming Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="crop.html">Crop Details</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pests">Pest Control</a></li>
+                </ul>
+                <button class="btn btn-success ms-3" id="btnGetStarted">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-6 fw-bold">Introduction to the Agriculture Information Hub</h1>
+                    <p class="lead text-muted">
+                        AgriInfo Hub centralizes practical farming guides, in-depth crop details, and proven pest control strategies.
+                        Designed for smallholders, extension workers, and agronomy enthusiasts seeking actionable, localized information.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#guides" class="btn btn-primary">Explore Guides</a>
+                        <a href="#crops" class="btn btn-outline-primary">View Crops</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop&s=66c0a3b0a5b2b27e6f3a8f8c8b9f2d9f" alt="Farmer field" class="img-fluid rounded shadow-sm">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="h4 mb-4">Featured</h2>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="feature-icon bg-success text-white rounded-circle p-2 me-3">🌾</div>
+                                <h5 class="card-title mb-0">Farming Guides</h5>
+                            </div>
+                            <p class="text-muted small">
+                                Step-by-step seasonal guides for soil preparation, planting, irrigation and harvesting with best-practice tips.
+                            </p>
+                            <a href="#guides" class="stretched-link">Read guides</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="feature-icon bg-warning text-white rounded-circle p-2 me-3">🌱</div>
+                                <h5 class="card-title mb-0">Crop Details</h5>
+                            </div>
+                            <p class="text-muted small">
+                                Agronomic profiles — variety selection, spacing, fertilizer recommendations, water needs and yield expectations.
+                            </p>
+                            <a href="#crops" class="stretched-link">Explore crops</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="feature-icon bg-danger text-white rounded-circle p-2 me-3">🛡️</div>
+                                <h5 class="card-title mb-0">Pest Control</h5>
+                            </div>
+                            <p class="text-muted small">
+                                Integrated pest management (IPM) guidance, biological controls, safe pesticide use and monitoring strategies.
+                            </p>
+                            <a href="#pests" class="stretched-link">View pest control</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FARMING GUIDES -->
+    <section id="guides" class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4">Farming Guides</h2>
+                <small class="text-muted">Practical step-by-step instructions</small>
+            </div>
+
+            <div class="accordion" id="guidesAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#guideSoil">
+                            Soil Preparation & Testing
+                        </button>
+                    </h2>
+                    <div id="guideSoil" class="accordion-collapse collapse show" data-bs-parent="#guidesAccordion">
+                        <div class="accordion-body">
+                            Overview of soil testing, amendment recommendations (pH, organic matter), tillage vs no-till options and cover cropping.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#guidePlanting">
+                            Planting & Nursery Management
+                        </button>
+                    </h2>
+                    <div id="guidePlanting" class="accordion-collapse collapse" data-bs-parent="#guidesAccordion">
+                        <div class="accordion-body">
+                            Seed selection, nursery practices, sowing depth, germination care and transplanting tips to maximize establishment.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#guideIrrigation">
+                            Irrigation & Water Management
+                        </button>
+                    </h2>
+                    <div id="guideIrrigation" class="accordion-collapse collapse" data-bs-parent="#guidesAccordion">
+                        <div class="accordion-body">
+                            Efficient methods (drip, furrow), scheduling, water quality and drought mitigation practices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CROP DETAILS -->
+    <section id="crops" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4">Crop Details</h2>
+                <div class="input-group w-50">
+                    <span class="input-group-text">Search</span>
+                    <input id="cropSearch" type="search" class="form-control" placeholder="Search crops (e.g., maize, tomato)">
+                </div>
+            </div>
+
+            <div id="cropsGrid" class="row g-3">
+                <!-- Sample crop cards -->
+                <div class="col-md-4 crop-card" data-name="maize corn">
+                    <div class="card h-100">
+                        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcR_Ldsmg2Hb95tcAxkeCJOSgXoP8JPFwUNbqb5NV-Hf9Irmov1rNmXjCDmS2AenDYBANOPxC-_-d_w9beMpLwsVyM5GkKPaN58xl58KB_BDUJ3dhsgCch_iuZpDFptL_H7vqa5yuY5aoyve&s=19" class="card-img-top" alt="Maize">
+                        <div class="card-body">
+                            <h5 class="card-title">Maize (Corn)</h5>
+                            <p class="card-text small text-muted">Spacing: 75 x 25 cm · Maturity: 90–120 days · Fertilizer: N-P-K split applications.</p>
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#cropModal" data-crop="Maize">View </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 crop-card" data-name="tomato">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=800&auto=format&fit=crop&s=6c2b5f3b9a3f5c8c3d5f4a6b" class="card-img-top" alt="Tomato">
+                        <div class="card-body">
+                            <h5 class="card-title">Tomato</h5>
+                            <p class="card-text small text-muted">Spacing: 60 x 45 cm · Maturity: 60–90 days · Support, pruning and balanced feed are key.</p>
+                            <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#cropModal" data-crop="Tomato">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 crop-card" data-name="rice paddy">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=800&auto=format&fit=crop&s=6c2b5f3b9a3f5c8c3d5f4a6b" class="card-img-top" alt="Rice">
+                        <div class="card-body">
+                            <h5 class="card-title">Rice</h5>
+                            <p class="card-text small text-muted">Methods: Transplanted or direct-seeded · Water control and weed management important for yield.</p>
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#cropModal" data-crop="Rice">View details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crop detail modal -->
+            <div class="modal fade" id="cropModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 id="cropModalLabel" class="modal-title">Crop Details</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p id="cropModalBody" class="small text-muted">Loading...</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PEST CONTROL -->
+    <section id="pests" class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4">Pest Control</h2>
+                <small class="text-muted">IPM-focused, safe and practical</small>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Monitoring & Early Detection</h5>
+                            <p class="card-text small text-muted">Regular scouting, pheromone traps for insect pests, and record-keeping enable timely, targeted interventions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Non-chemical Controls</h5>
+                            <p class="card-text small text-muted">Biological controls (parasitoids, predators), crop rotation, trap crops and cultural practices reduce pest pressure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card border-warning">
+                        <div class="card-body">
+                            <h6 class="card-title">Safe Pesticide Use</h6>
+                            <p class="card-text small text-muted">
+                                When chemical control is necessary choose selective, lowest-toxicity options, follow label rates, wear PPE and observe pre-harvest intervals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <small class="text-muted">© AgriInfo Hub — Practical agriculture guidance. Built with Bootstrap 5.3.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Page JS: search, modal content, simple CTA -->
+    <script>
+        // Simple crop search filter
+        document.getElementById('cropSearch').addEventListener('input', function (e) {
+            const q = e.target.value.trim().toLowerCase();
+            document.querySelectorAll('.crop-card').forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                card.style.display = (!q || name.includes(q)) ? '' : 'none';
+            });
+        });
+
+        // Populate modal with minimal dynamic info (could be replaced with AJAX)
+        const cropProfiles = {
+            'Maize': 'Maize (Zea mays): Plant in well-drained soils, full sun. Fertilize with split nitrogen applications. Monitor for fall armyworm and stem borers.',
+            'Tomato': 'Tomato (Solanum lycopersicum): Requires regular watering, staking, and disease-resistant varieties. Monitor for blight, aphids, and tomato fruitworm.',
+            'Rice': 'Rice (Oryza sativa): Water management critical; control weeds early. Consider integrated approaches for rice bugs and blast disease.'
+        };
+
+        const cropModal = document.getElementById('cropModal');
+        cropModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const crop = button.getAttribute('data-crop');
+            document.getElementById('cropModalLabel').textContent = crop + ' — Crop Profile';
+            document.getElementById('cropModalBody').textContent = cropProfiles[crop] || 'Detailed profile coming soon.';
+        });
+
+        // CTA button dynamically scrolls to guides
+        document.getElementById('btnGetStarted').addEventListener('click', function () {
+            document.getElementById('guides').scrollIntoView({behavior: 'smooth'});
+        });
+    </script>
+</body>
+</html></div>

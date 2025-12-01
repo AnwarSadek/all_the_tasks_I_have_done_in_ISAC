@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful Cart Page</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            padding: 40px 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffffd9;
+            backdrop-filter: blur(6px);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 90px 1fr auto auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .info strong {
+            font-size: 18px;
+            color: #222;
+        }
+
+        .info p {
+            margin: 5px 0 0;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f1f1;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .qty-box button {
+            padding: 5px 12px;
+            border: none;
+            background: #4a4a4a;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-box button:hover {
+            background: #000;
+        }
+
+        .item-total {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .summary {
+            text-align: right;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #dcdcdc;
+        }
+
+        .summary h3 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .checkout-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .t_a {
+            text-align: right;
+        }
+
+        .total_all {
+            border-top-left-radius: 0%;
+            background-color: lightblue;
+            padding: 10px;
+            border-radius: 20%;
+            height: 20px;
+            width: 20px;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🛒 আপনার কার্ট</h2>
+
+        <!-- 1number -->
+        <div class="cart-item">
+            <img src="https://www.startech.com.bd/image/cache/catalog/headphone/edifier/wh950nb/wh950nb-black-01-500x500.webp"
+                alt="Product" />
+            <div class="info">
+                <strong>Premium Headphone</strong>
+                <p>Price: ৳ <span class="fixed_price">50</span> </p>
+            </div>
+            <div class="qty-box">
+                <button class="minus_btn">-</button>
+                <span class="quenty_text">1</span>
+                <button class="plus_btn">+</button>
+            </div>
+            <div class="item-total">৳50</div>
+        </div>
+
+        <!-- 2number -->
+        <div class="cart-item">
+            <img src="https://smartdeal.com.bd/public/uploads/all/5HvYji0n561mYWhF8I9gUeD5S3AjENhXMijPz64b.jpg"
+                alt="Product" />
+            <div class="info">
+                <strong>Premium Watch</strong>
+                <p>Price: ৳ <span class="fixed_price">80</span> </p>
+            </div>
+            <div class="qty-box">
+                <button class="minus_btn">-</button>
+                <span class="quenty_text">1</span>
+                <button class="plus_btn">+</button>
+            </div>
+            <div class="item-total2">৳80</div>
+        </div>
+
+        <!-- 3number -->
+        <div class="cart-item">
+            <img src="https://easysight.pk/wp-content/webp-express/webp-images/uploads/2024/12/APC_0447-Photoroom-723x407.jpg.webp"
+                alt="Product" />
+            <div class="info">
+                <strong>Premium Sunglass</strong>
+                <p>Price: ৳ <span class="fixed_price">100</span> </p>
+            </div>
+            <div class="qty-box">
+                <button class="minus_btn">-</button>
+                <span class="quenty_text">8</span>
+                <button class="plus_btn">+</button>
+            </div>
+            <div class="item-total">৳800</div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <h4 class="t_a"> Total price : <span class="total_all">0</span></h4>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        $('.plus_btn').click(function () {
+            let qnt_box_s = Number($(this).parents('.cart-item').find('.quenty_text').text()) + 1;
+            $(this).parents('.cart-item').find('.quenty_text').text(qnt_box_s);
+            let total = Number($(this).parents('.cart-item').find('.fixed_price').text()) * qnt_box_s;
+            $(this).parents('.cart-item').find('.item-total').text(total)
+
+        })
+
+        $('.minus_btn').click(function () {
+            let qnt_box_s = Number($(this).parents('.cart-item').find('.quenty_text').text()) - 1;
+            $(this).parents('.cart-item').find('.quenty_text').text(qnt_box_s);
+            let total = Number($(this).parents('.cart-item').find('.fixed_price').text()) * qnt_box_s;
+            $(this).parents('.cart-item').find('.item-total').text(total)
+        })
+
+        // 20 er besi products newa jabena
+
+        // $('.plus_btn').click(function () {
+        //     let qty = parseInt($('.quenty_text').html()) + 1;
+        //     if (qty >= 20) {
+        //         alert("You cannot buy more than 20 products")
+        //         qty = 20;
+        //     }
+        //     $('.quenty_text').html(qty);
+        //     let total = parseInt($('.fixed_price').text()) * qty;
+        //     if (qty >= 10) {
+        //         total = total - (total * 0.05);
+        //     }
+
+        //     $('.item-total').html(total);
+        // })
+
+
+        // 1number product
+
+        // $('.plus_btn').click(function () {
+        //     let qty = parseInt($('.quenty_text').html()) + 1;
+        //     $('.quenty_text').html(qty);
+        //     let total = parseInt($('.fixed_price').text()) * qty;
+        //     if (qty > 10) {
+        //         total = total - (total * 0.05);
+        //     }
+        //     $('.item-total').html(total);
+        //     calculateTotalAll();
+        // })
+
+        // // minus er kaj
+
+        // $('.minus_btn').click(function () {
+        //     let qty = parseInt($('.quenty_text').html()) - 1;
+        //     if (qty < 1) {
+        //         alert("Must purchase at least one item");
+        //         qty = 1;
+        //     }
+        //     $('.quenty_text').html(qty);
+        //     let total = parseInt($('.fixed_price').text()) * qty;
+        //     $('.item-total').html(total);
+        //     calculateTotalAll();
+        // })
+
+
+
+
+        // // 2number product
+
+        // $('.plus_btn2').click(function () {
+        //     let qty2 = parseInt($('.quenty_text2').html()) + 1;
+        //     if (qty2 > 20) {
+        //         alert("You cannot buy more than 20 products")
+        //         qty2 = 20;
+        //     }
+        //     $('.quenty_text2').html(qty2);
+        //     let total2 = parseInt($('.fixed_price2').text()) * qty2;
+        //     if (qty2 > 15) {
+        //         total2 = total2 - (total2 * 0.08);
+        //     }
+        //     $('.item-total2').html(total2);
+        //     calculateTotalAll();
+        // })
+
+        // // minus er kaj
+
+        // $('.minus_btn2').click(function () {
+        //     let qty2 = parseInt($('.quenty_text2').html()) - 1;
+        //     if (qty2 < 1) {
+        //         alert("Must purchase at least one item");
+        //         qty2 = 1;
+        //     }
+        //     $('.quenty_text2').html(qty2);
+        //     let total2 = parseInt($('.fixed_price2').text()) * qty2;
+        //     $('.item-total2').html(total2);
+        //     calculateTotalAll();
+        // })
+
+
+        // // 3number product
+
+        // $('.plus_btn3').click(function () {
+        //     let qty3 = parseInt($('.quenty_text3').html()) + 1;
+        //     $('.quenty_text3').html(qty3);
+        //     let total3 = parseInt($('.fixed_price3').text()) * qty3;
+
+        //     let discountPercent3 = 0;
+        //     if (qty3 % 8 === 0) {
+        //         discountPercent3 = qty3;
+
+        //         if (discountPercent3 > 70) {
+        //             alert("We can't give more than 70% discount");
+        //             discountPercent3 = 70;
+        //         }
+        //         total3 = total3 - (total3 * (discountPercent3 / 100));
+        //     }
+        //     $('.item-total3').html(total3);
+        //     calculateTotalAll();
+        // });
+
+        // // minus er kaj
+
+        // $('.minus_btn3').click(function () {
+        //     let qty3 = parseInt($('.quenty_text3').html()) - 1;
+        //     if (qty3 < 8) {
+        //         alert("Must purchase at least 8 item");
+        //         qty3 = 8;
+        //     }
+        //     $('.quenty_text3').html(qty3);
+        //     let total3 = parseInt($('.fixed_price3').text()) * qty3;
+
+        //     let discountPercent3 = 0;
+        //     if (qty3 % 8 === 0) {
+        //         discountPercent3 = qty3;
+
+        //         if (discountPercent3 > 70) {
+        //             alert("We Can't give more than 70% disc")
+        //             discountPercent3 = 70;
+        //         }
+        //         total3 = total3 - (total3 * discountPercent3 / 100);
+        //     }
+
+        //     $('.item-total3').html(total3);
+        //     calculateTotalAll();
+        // });
+
+
+
+
+        // // total_all
+        // function calculateTotalAll() {
+        //     let t = parseFloat($('.item-total').text()) || 0;
+        //     let t2 = parseFloat($('.item-total2').text()) || 0;
+        //     let t3 = parseFloat($('.item-total3').text()) || 0;
+
+        //     let grandTotal = t + t2 + t3;
+
+        //     $('.total_all').html(grandTotal);
+        // }
+
+
+    </script>
+
+</body>
+
+</html>

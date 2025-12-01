@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jquery_class II_Anowar_11-03-2025</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .boxer {
+            width: 250px;
+            height: 250px;
+            margin-top: 10px;
+            border: 3px solid rgb(19, 205, 230);
+            padding: 5px;
+        }
+    </style>
+    <script src="jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <!-- <h1 id="clickme">Janina ami</h1>
+    <button class="change_here">change</button>
+    <h3>ki janina ,setao janina</h3>
+    <div class="boxer"></div> -->
+
+
+    <button class="change_here">change👀</button>
+    <div class="boxer">
+        <img src="https://media.tenor.com/5BYK-WS0__gAAAAM/cool-fun.gif" alt="cat" style="width:250px; height:250px;">
+    </div>
+
+    <script>
+        // $('#clickme').click(function () {
+        //     $('#clickme').text('1 hopta vabia bolitechi /(O_O)/')
+        // })
+
+        // $('.change_here').click(function () {
+        // //     $('#clickme').text('1 hopta vabia bolitechi /(O_O)/')
+        // //     $('#clickme').css('color', 'red');
+        //     $('.boxer').slideToggle();
+
+        // })
+
+        setInterval(function() {
+            $('.boxer').slideToggle();
+        },2000);
+    </script>
+
+</body>
+
+</html>

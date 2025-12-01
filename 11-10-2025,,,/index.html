@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>test</title>
+</head>
+<body>
+	<p>current time and date:<span id="time"></span></p>
+
+	<script>
+		setInterval(() => {
+			let now = new Date();
+			document.getElementById('time').textContent = now.toLocaleDateString()+" "+now.toLocaleTimeString();
+		},1000);
+	</script>
+</body>
+</html>

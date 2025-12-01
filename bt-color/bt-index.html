@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>bt-color</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+
+	<div class="container">
+		<div class="fs-1 fw-bold text-info border text-center rounded-4 bg-secondary m-5 p-4">try to learn bootstrap</div>
+	</div>
+
+	<div class="container">
+		<form class="form-group bg-light p-4 rounded-4">
+			<h2 class="text-center fw-bold">Form</h2>
+			<div class="row input-group">
+
+				<div class="col mt-3">
+					<label for="first-name">Your First Name:</label>
+					<input type="text" id="first-name" placeholder="type your name,,,," class="form-control" name="">
+				</div>
+
+				<div class="col mt-3">
+					<label for="last-name">Your Last Name:</label>
+					<input type="text" id="last-name" placeholder="type your last name,,,," class="form-control" name="">
+				</div>
+			</div>
+
+			<div class="col mt-3">
+				<label for="address">Address:</label>
+				<textarea type="text" id="address" placeholder="type your address,,,," class="form-control" name=""></textarea>
+			</div>
+			<div class="col mt-3">
+				<label for="phone-number">Phone Number:</label>
+				<input type="text" id="phone-number" placeholder="type your phone number,,,," class="form-control" name="">
+			</div>
+
+			<div class="mt-3">
+				<button class="btn btn-info btn-lg text-light" data-bs-toggle="modal" data-bs-target="#modaltarget">Register</button>
+			</div class="mt-3">
+			<div class="row text-end text-info fw-bold">
+				<div>👉Live Time : <span class="liveDateAndTime"></span></div>
+			</div>
+		</form>
+	</div>
+
+
+
+<script type="text/javascript">
+	setInterval(function() {
+		let this_div = document.querySelector('.liveDateAndTime');
+		let now_date = new Date();
+		let hour_s = now_date.getHours();
+		let minuites = now_date.getMinutes();
+		let seconds = now_date.getSeconds();
+
+		this_div.innerHTML = `${hour_s} : ${minuites} : ${seconds}`;
+	}, 1000);
+	
+</script>
+</body>
+</html>

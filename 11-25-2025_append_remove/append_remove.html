@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Append_Remove</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: #f0f2f5;
+        }
+
+        .sidebar {
+            width: 350px;
+            height: 100vh;
+            background: #1e1e2f;
+            padding: 20px 0;
+            position: fixed;
+        }
+
+        .sidebar .logo {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 10px 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            color: #ddd;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .sidebar ul li a span {
+            margin-right: 10px;
+        }
+
+        .sidebar ul li a:hover {
+            background: #4c4cff;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+
+
+    <div class="sidebar">
+        <h2 class="logo">My Menu</h2>
+        <div class="input-group">
+            <input type="text" class="form-control typing_text " placeholder="Name your list item...." name="" id="">
+            <span class="btn btn-success add_button ">Add</span>
+        </div>
+        <ul class="append_menu_in_here">
+            <li><a href="#"><span>🏠</span> Dashboard <span class="btn btn-danger remove_btn">del</span></a></li>
+            <li><a href="#"><span>🏠</span> Projects <span class="btn btn-danger remove_btn">del</span></a></li>
+        </ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.etn/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        $('.add_button').click(function () {
+            let type_text = $('.typing_text').val();
+            if (type_text === "") {
+                alert("aghe kicho likh bhai...(ಥ_ಥ)")
+            } else {
+                $('.append_menu_in_here').append(`<li><a href="#"><span>🏠</span> ${type_text} <span class="btn btn-danger remove_btn">del</span></a></li>`)
+            };
+            $('.typing_text').val('');
+
+        })
+
+
+        // $(document).on('click', '.remove_btn', function () {
+        //     $(this).parents('li').remove();
+        // })
+
+        $(document).on('click', '.remove_btn', function () {
+            let confirmDelete = confirm("Are you sure you want to delete this item?");
+
+            if (confirmDelete) {
+                $(this).parents('li').remove();
+            }
+        })
+
+    </script>
+
+
+
+</body>
+
+</html>

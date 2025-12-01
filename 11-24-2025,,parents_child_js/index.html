@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful Cart Page</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            padding: 40px 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffffd9;
+            backdrop-filter: blur(6px);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 90px 1fr auto auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .info strong {
+            font-size: 18px;
+            color: #222;
+        }
+
+        .info p {
+            margin: 5px 0 0;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f1f1;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .qty-box button {
+            padding: 5px 12px;
+            border: none;
+            background: #4a4a4a;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-box button:hover {
+            background: #000;
+        }
+
+        .item-total {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .summary {
+            text-align: right;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #dcdcdc;
+        }
+
+        .summary h3 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .checkout-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🛒 আপনার কার্ট</h2>
+
+        <div class="cart-item">
+            <img src="https://www.startech.com.bd/image/cache/catalog/headphone/edifier/wh950nb/wh950nb-black-01-500x500.webp"
+                alt="Product" />
+
+            <div class="info">
+                <strong>Premium Headphone</strong>
+                <p>Price: ৳ <span class="fixed_price">1200</span> </p>
+            </div>
+            <div class="qty-box">
+                <button class="minus_btn">-</button>
+                <span class="quenty_text">0</span>
+                <button class="plus_btn">+</button>
+            </div>
+            <div class="item-total">0</div>
+        </div>
+
+
+        <div class="cart-item">
+            <img src="https://www.startech.com.bd/image/cache/catalog/headphone/edifier/wh950nb/wh950nb-black-01-500x500.webp"
+                alt="Product" />
+            <div class="info">
+                <strong>Premium Headphone</strong>
+                <p>Price: ৳ <span class="fixed_price">800</span> </p>
+            </div>
+            <div class="qty-box">
+                <button class="minus_btn">-</button>
+                <span class="quenty_text">0</span>
+                <button class="plus_btn">+</button>
+            </div>
+            <div class="item-total">0</div>
+        </div>
+
+
+        <div class="summary">
+            <h3>Total: <span class="FFinalPrice">0</span></h3>
+
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+
+    <script>
+
+        $('.plus_btn').click(function () {
+            let qnt_box_s = Number($(this).parents('.cart-item').find('.quenty_text').text()) + 1;
+            $(this).parents('.cart-item').find('.quenty_text').text(qnt_box_s);
+            let total = Number($(this).parents('.card-item').find('.fixed_price').text()) * qnt_box_s;
+            $(this).parents('.cart-item').find('.item-total').text(total)
+        })
+
+        // $('.plus_btn').click(function () {
+        //     let qnt_box_s = Number($(this).parents('.cart-item').find('.quenty_text').text()) + 1;
+        //     $(this).parents('.cart-item').find('.quenty_text').text(qnt_box_s);
+        //     let total = Number($(this).parents('.cart-item').find('.fixed_price').text()) * qnt_box_s;
+        //     $(this).parents('.cart-item').find('.item-total').text(total)
+        //     calculateTotalAll();
+
+        // })
+
+        // $('.minus_btn').click(function () {
+        //     let qnt_box_s = Number($(this).parents('.cart-item').find('.quenty_text').text()) - 1;
+        //     if (qnt_box_s < 0) {
+        //         alert("You can't select negative numbers");
+        //         qnt_box_s = 0;
+        //     }
+        //     $(this).parents('.cart-item').find('.quenty_text').text(qnt_box_s);
+        //     let total = Number($(this).parents('.cart-item').find('.fixed_price').text()) * qnt_box_s;
+        //     $(this).parents('.cart-item').find('.item-total').text(total)
+        //     calculateTotalAll();
+        // })
+
+
+        // function calculateTotalAll() {
+        //     let grandTotal = 0;
+
+        //     $(".item-total").each(function () {
+        //         let itemTotal = Number($(this).text());
+        //         grandTotal += itemTotal;
+        //     });
+
+        //     $('.FFinalPrice').text(grandTotal);
+        // }
+    </script>
+
+</body>
+
+</html>
